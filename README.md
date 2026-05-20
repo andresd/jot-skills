@@ -218,7 +218,7 @@ MIT — see [LICENSE](LICENSE). Use, modify, and redistribute freely; just keep 
 
 These skills are free and will stay that way. If they save you time and you want to say thanks, [tip on Ko-fi](https://ko-fi.com/andresd) — donations are appreciated but never required.
 
-A "Sponsor" button linking to the same page also appears at the top of the repo on GitHub.
+[![Donate to my  efforts at ko-fi.com][🖇kofi-img]][🖇kofi]
 
 ## Contributing
 
