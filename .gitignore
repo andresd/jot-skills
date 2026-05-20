@@ -1,0 +1,9 @@
+# VS Code Local History extension
+.history/
+
+# macOS
+.DS_Store
+
+# Vim swap files
+*.swp
+.history

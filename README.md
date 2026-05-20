@@ -1,8 +1,10 @@
-# jot skills
+# JOT Skills
+
+[![Donate to my  efforts at ko-fi.com][🖇kofi-img]][🖇kofi] [![License: MIT][📄license-img]][📄license-ref]
 
 GitHub-only and Linear-only Claude Code skills that port the `jot` CLI loop — capture brain-dumps into well-formed tracker issues, decide what to work on next, and keep the backlog tidy. Each skill is a single `SKILL.md` invoked from inside Claude Code.
 
-This folder is the **source of truth**. The skills themselves are installed into `~/.claude/skills/` (see below).
+Clone this repo, then install whichever skill you need into `~/.claude/skills/` (see below).
 
 ## The two skills
 
@@ -15,14 +17,17 @@ Both expose the same command surface (`capture`, `next`, `tidy`, `ask`, `assign`
 
 ## Quick start
 
-Install whichever skill you need (or both):
+Clone the repo and install whichever skill you need (or both):
 
 ```bash
+git clone https://github.com/andresd/jot-skills.git
+cd jot-skills
+
 # GitHub
-cp -r /Users/andres/Development/jot/skill-src/gh ~/.claude/skills/jot-gh
+cp -r gh ~/.claude/skills/jot-gh
 
 # Linear
-cp -r /Users/andres/Development/jot/skill-src/linear ~/.claude/skills/jot-linear
+cp -r linear ~/.claude/skills/jot-linear
 ```
 
 Verify auth, then invoke the skill from any Claude Code session:
@@ -69,14 +74,14 @@ claude mcp list
 
 ## Installing
 
-The skills are personal (user-scope), so they install into `~/.claude/skills/`.
+The skills are personal (user-scope), so they install into `~/.claude/skills/`. Run these from inside your clone of this repo:
 
 ```bash
 # Install jot-gh
-cp -r /Users/andres/Development/jot/skill-src/gh ~/.claude/skills/jot-gh
+cp -r gh ~/.claude/skills/jot-gh
 
 # Install jot-linear
-cp -r /Users/andres/Development/jot/skill-src/linear ~/.claude/skills/jot-linear
+cp -r linear ~/.claude/skills/jot-linear
 
 # Confirm — should show jot-gh and/or jot-linear among the listed skills
 ls ~/.claude/skills/
@@ -84,19 +89,20 @@ ls ~/.claude/skills/
 
 The directory name (`jot-gh`, `jot-linear`) is what you'll type in invocations; the `name:` field in each SKILL.md frontmatter must match.
 
-To update an installed skill after editing the source:
+To update after `git pull`:
 
 ```bash
-cp /Users/andres/Development/jot/skill-src/gh/SKILL.md ~/.claude/skills/jot-gh/SKILL.md
-cp /Users/andres/Development/jot/skill-src/linear/SKILL.md ~/.claude/skills/jot-linear/SKILL.md
+cp gh/SKILL.md ~/.claude/skills/jot-gh/SKILL.md
+cp linear/SKILL.md ~/.claude/skills/jot-linear/SKILL.md
 ```
 
-To use a symlink instead (so edits in `skill-src/` take effect immediately):
+Or use a symlink (so `git pull` propagates without re-copying):
 
 ```bash
+REPO=$(pwd)  # from inside your clone
 rm -rf ~/.claude/skills/jot-gh ~/.claude/skills/jot-linear
-ln -s /Users/andres/Development/jot/skill-src/gh ~/.claude/skills/jot-gh
-ln -s /Users/andres/Development/jot/skill-src/linear ~/.claude/skills/jot-linear
+ln -s "$REPO/gh" ~/.claude/skills/jot-gh
+ln -s "$REPO/linear" ~/.claude/skills/jot-linear
 ```
 
 ## Using
@@ -202,4 +208,23 @@ The skills disappear from the available-skills list on the next Claude Code inte
 - **`undo` is best-effort.** If the issue's state changed between your action and the undo (someone else closed it, the label was removed by an automation), the undo aborts with an explanation rather than forcing the inverse.
 - **No priority labels in Linear.** `jot-linear` uses Linear's native `priority` field (Urgent/High/Medium/Low). The skill maps `P0..P3` mentions to it but the displayed value uses Linear's names.
 - **Rate limits are sequential.** Bulk writes do not parallelize. GitHub's limit is 5k requests/hr authed; Linear's rate limiting is handled by the MCP transport — stop on any rate-limit error and retry after the indicated window.
-- **Skills run inside Claude Code.** They do not work as a standalone CLI — you cannot invoke them from a plain terminal. For terminal use, install the full `jot` CLI from this repo.
+- **Skills run inside Claude Code.** They do not work as a standalone CLI — you cannot invoke them from a plain terminal. For terminal use, see the full [`jot` CLI](https://github.com/andresd/jot).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Use, modify, and redistribute freely; just keep the copyright notice. No warranty.
+
+## Support
+
+These skills are free and will stay that way. If they save you time and you want to say thanks, [tip on Ko-fi](https://ko-fi.com/andresd) — donations are appreciated but never required.
+
+A "Sponsor" button linking to the same page also appears at the top of the repo on GitHub.
+
+## Contributing
+
+Issues and pull requests welcome. Keep changes small and focused — each skill is intentionally a single `SKILL.md`, so changes are easy to review. For substantial new features, open an issue first to align on scope.
+
+[🖇kofi]: https://ko-fi.com/andresd
+[🖇kofi-img]: https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?logo=kofi&logoColor=white
+[📄license-ref]: LICENSE
+[📄license-img]: https://img.shields.io/badge/License-MIT-yellow.svg
